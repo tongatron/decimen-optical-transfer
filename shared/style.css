@@ -872,6 +872,10 @@ button.download {
   padding: 9px 18px;
   font-size: 14px;
 }
+.pwa-install [data-install-help] {
+  flex-basis: 100%;
+  margin: 0;
+}
 #result {
   max-width: min(92vw, 640px);
   text-align: center;

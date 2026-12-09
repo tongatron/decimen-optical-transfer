@@ -12,32 +12,52 @@ let deferredPrompt: BeforeInstallPromptEvent | null = null;
 
 const navigatorWithStandalone = navigator as Navigator & { standalone?: boolean };
 const standalone =
-  window.matchMedia("(display-mode: standalone)").matches ||
+  window.matchMedia("(display-mode: standalone), (display-mode: minimal-ui)").matches ||
   navigatorWithStandalone.standalone === true;
 if (standalone) document.documentElement.classList.add("standalone");
-const ios =
-  /iPad|iPhone|iPod/i.test(navigator.userAgent) ||
-  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
-if (!standalone && ios && installPanel && installHelp) {
+if (!standalone && installPanel && installButton && installHelp) {
   installPanel.hidden = false;
-  installHelp.hidden = false;
+
+  const ios =
+    /iPad|iPhone|iPod/i.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (ios) {
+    installHelp.textContent =
+      "In Safari, tap Share, choose “Add to Home Screen”, then turn on “Open as Web App” when offered.";
+  }
+
+  const showInstallHelp = (open: boolean) => {
+    installHelp.hidden = !open;
+    installButton.setAttribute("aria-expanded", String(open));
+  };
+
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredPrompt = event as BeforeInstallPromptEvent;
+  });
+
+  installButton.addEventListener("click", async () => {
+    const prompt = deferredPrompt;
+    if (!prompt) {
+      showInstallHelp(installHelp.hidden);
+      return;
+    }
+
+    deferredPrompt = null;
+    showInstallHelp(false);
+    installButton.disabled = true;
+    try {
+      await prompt.prompt();
+      const { outcome } = await prompt.userChoice;
+      if (outcome === "accepted") installPanel.hidden = true;
+    } catch {
+      showInstallHelp(true);
+    } finally {
+      installButton.disabled = false;
+    }
+  });
 }
-
-window.addEventListener("beforeinstallprompt", (event) => {
-  event.preventDefault();
-  deferredPrompt = event as BeforeInstallPromptEvent;
-  if (installPanel) installPanel.hidden = false;
-  if (installButton) installButton.hidden = false;
-});
-
-installButton?.addEventListener("click", async () => {
-  if (!deferredPrompt) return;
-  await deferredPrompt.prompt();
-  await deferredPrompt.userChoice;
-  deferredPrompt = null;
-  if (installPanel) installPanel.hidden = true;
-});
 
 window.addEventListener("appinstalled", () => {
   track("web_app_installed");

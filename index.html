@@ -144,12 +144,13 @@
         </div>
       </section>
     </main>
-    <section class="pwa-install" data-pwa-panel hidden>
-      <div class="pwa-install-title">Install Web App</div>
-      <button data-install-pwa type="button" hidden>Install app</button>
-      <div class="hint" data-install-help hidden>
-        On iPhone or iPad: tap Share, then “Add to Home Screen”.
-      </div>
+    <section class="pwa-install" data-pwa-panel aria-labelledby="install-title" hidden>
+      <div class="pwa-install-title" id="install-title">Install Web App</div>
+      <button data-install-pwa type="button" aria-controls="install-help" aria-expanded="false">Install app</button>
+      <p class="hint" id="install-help" data-install-help hidden>
+        Look for “Install app” or “Add to Home Screen” in your browser’s menu.
+        In Safari on Mac, choose File → Add to Dock.
+      </p>
     </section>
     <!--decimen:footer-->
     <script type="module" src="./shared/pwa.ts"></script>
