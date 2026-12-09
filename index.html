@@ -19,6 +19,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
     <link rel="stylesheet" href="./shared/style.css" />
+    <link rel="stylesheet" href="./shared/transfer-demo.css" />
 
     <!-- Open Graph / Twitter Card -->
     <meta property="og:type" content="website" />
@@ -78,30 +79,47 @@
     <main class="home">
       <section class="home-hero">
         <p class="home-eyebrow">Screen-to-camera file transfer</p>
-        <h1>Transfer files offline<br />with animated QR codes</h1>
-        <p class="home-lead">
-          Transfer files directly between two devices with an animated QR stream.
-          Nothing is uploaded, paired, or stored.
-        </p>
+        <h1>Offline file transfer</h1>
+        <p class="home-lead">Send files from screen to camera with animated QR codes.</p>
       </section>
       <nav class="home-actions" aria-label="Transfer mode">
         <div class="home-function">
-          <a class="home-button" href="./send/">Open Sender <span>→</span></a>
-          <div>
-            <h2>Send a file</h2>
-            <p>Choose a file and show the QR stream on this screen.</p>
-          </div>
+          <a class="home-button" href="./send/">Open Sender <span aria-hidden="true">→</span></a>
+          <p>Choose a file and show the QR stream on this screen.</p>
         </div>
         <div class="home-function">
           <a class="home-button home-button-secondary" href="./receive/"
-            >Open Receiver <span>→</span></a
+            >Open Receiver <span aria-hidden="true">→</span></a
           >
-          <div>
-            <h2>Receive a file</h2>
-            <p>Use this device's camera to scan and reconstruct the original file.</p>
-          </div>
+          <p>Use this device's camera to scan and reconstruct the original file.</p>
         </div>
       </nav>
+      <section class="transfer-demo" data-transfer-demo data-phase="received" aria-labelledby="how-it-works">
+        <div class="transfer-demo-copy">
+          <h2 id="how-it-works">How it works</h2>
+          <p>Open a file in Sender. Point Receiver at the animated QR and save the file once it’s verified.</p>
+          <button type="button" class="transfer-demo-replay" hidden>↻ Replay demo</button>
+        </div>
+        <div class="transfer-demo-diagram">
+          <div class="transfer-demo-device">
+            <div class="transfer-demo-monitor" aria-hidden="true">
+              <div class="transfer-demo-qr"></div>
+            </div>
+            <span class="transfer-demo-label">Sender screen</span>
+          </div>
+          <span class="transfer-demo-arrow" aria-hidden="true">→</span>
+          <div class="transfer-demo-device">
+            <div class="transfer-demo-phone">
+              <div class="transfer-demo-camera" aria-hidden="true">
+                <div class="transfer-demo-qr"></div>
+              </div>
+              <span class="transfer-demo-check" aria-hidden="true">✓</span>
+              <span class="transfer-demo-status" role="status">File received</span>
+            </div>
+            <span class="transfer-demo-label">Receiver</span>
+          </div>
+        </div>
+      </section>
       <section class="home-assurances" aria-label="Privacy and offline use">
         <div class="home-assurance">
           <span class="home-assurance-mark" aria-hidden="true">◈</span>
@@ -127,7 +145,7 @@
       </section>
     </main>
     <section class="pwa-install" data-pwa-panel hidden>
-      <div class="pwa-install-title">Install Decimen</div>
+      <div class="pwa-install-title">Install Web App</div>
       <button data-install-pwa type="button" hidden>Install app</button>
       <div class="hint" data-install-help hidden>
         On iPhone or iPad: tap Share, then “Add to Home Screen”.
@@ -135,5 +153,6 @@
     </section>
     <!--decimen:footer-->
     <script type="module" src="./shared/pwa.ts"></script>
+    <script type="module" src="./shared/transfer-demo.ts"></script>
   </body>
 </html>

@@ -159,17 +159,16 @@ a {
 }
 .home {
   width: min(1120px, 100%);
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+  column-gap: clamp(24px, 5vw, 72px);
 }
 .home-hero {
-  padding: 82px 0 70px;
-  border-bottom: 1px solid var(--border);
+  align-self: center;
+  padding: clamp(24px, 4vw, 52px) 0 clamp(22px, 3.5vw, 44px);
 }
 .home-eyebrow {
-  margin: 0 0 14px;
+  margin: 0 0 10px;
   color: var(--muted);
   font: 700 12px/1.4 var(--font-mono);
   letter-spacing: 0.08em;
@@ -177,12 +176,12 @@ a {
 }
 .home .home-hero h1 {
   width: auto;
-  max-width: 940px;
   padding: 0;
   border: 0;
-  font: 500 clamp(3rem, 8vw, 6.6rem)/0.94 var(--font-display);
+  font: 500 clamp(2rem, 4vw, 3.6rem)/.99 var(--font-display);
   letter-spacing: -0.055em;
   text-transform: none;
+  text-wrap: balance;
 }
 .home-lead,
 .home-note {
@@ -192,36 +191,21 @@ a {
 }
 .home-lead {
   max-width: 650px;
-  margin-top: 30px;
-  font-size: clamp(1rem, 2vw, 1.25rem);
-  line-height: 1.6;
+  margin-top: 16px;
+  font-size: clamp(.94rem, 1.55vw, 1.125rem);
+  line-height: 1.45;
+  text-wrap: pretty;
 }
 .home-actions {
   width: 100%;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-bottom: 1px solid var(--border);
+  padding-block: 24px;
 }
 .home-function {
-  min-height: 300px;
-  padding: 34px 36px 36px 0;
-  display: flex;
-  flex-direction: column;
-  background: transparent;
-  border: 0;
-}
-.home-function + .home-function {
-  padding-right: 0;
-  padding-left: 36px;
-}
-.home-function h2 {
-  margin: 0 0 12px;
-  font-size: 26px;
-  letter-spacing: -0.025em;
+  padding: 10px 0;
 }
 .home-button {
-  min-height: 46px;
-  margin: 0 0 28px;
+  min-height: 44px;
+  margin: 0 0 5px;
   padding: 0 15px;
   display: flex;
   align-items: center;
@@ -258,14 +242,16 @@ a {
   max-width: 440px;
   margin: 0;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 13px;
   line-height: 1.55;
   text-align: left;
 }
 .home-assurances {
   width: 100%;
+  grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
 .home-assurance {
@@ -575,6 +561,10 @@ button:disabled {
   font-size: 14px;
 }
 
+:root.standalone .home {
+  display: block;
+}
+
 :root.standalone .home-hero {
   display: none;
 }
@@ -585,12 +575,6 @@ button:disabled {
 
 :root.standalone .home-project-link {
   display: none;
-}
-
-:root.standalone .home-function {
-  min-height: 190px;
-  padding-top: 24px;
-  padding-bottom: 24px;
 }
 
 :root.standalone .home-assurance {
@@ -625,6 +609,10 @@ button:disabled {
 }
 
 @media (display-mode: standalone) {
+  .home {
+    display: block;
+  }
+
   .home-hero {
     display: none;
   }
@@ -637,12 +625,6 @@ button:disabled {
     display: none;
   }
 
-  .home-function {
-    min-height: 190px;
-    padding-top: 24px;
-    padding-bottom: 24px;
-  }
-
   .home-assurance {
     padding-top: 18px;
     padding-bottom: 20px;
@@ -651,6 +633,20 @@ button:disabled {
   .site-footer {
     padding-top: 12px;
     padding-bottom: 14px;
+  }
+}
+
+@media (max-width: 720px) {
+  .home {
+    display: block;
+  }
+
+  .home-hero {
+    padding-bottom: 8px;
+  }
+
+  .home-actions {
+    padding: 0 0 10px;
   }
 }
 
@@ -689,43 +685,7 @@ button:disabled {
     margin-top: 40px;
   }
 
-  .home-hero {
-    display: none;
-  }
-
-  .home-actions {
-    grid-template-columns: 1fr;
-  }
-
-  .home-assurances {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .home-function,
-  .home-function + .home-function {
-    min-height: 150px;
-    padding: 16px 0;
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  .home-function + .home-function {
-    border-left: 0;
-    border-top: 1px solid var(--border);
-  }
-
-  .home-function h2 {
-    margin-bottom: 5px;
-    font-size: 21px;
-  }
-
-  .home-function p {
-    font-size: 12px;
-    line-height: 1.35;
-  }
-
   .home-button {
-    min-height: 38px;
     padding-inline: 11px;
     font-size: 11px;
   }
@@ -898,10 +858,6 @@ button.download {
   justify-content: center;
   align-items: center;
   gap: 12px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--panel-shadow);
 }
 .pwa-install[hidden] {
   display: none;

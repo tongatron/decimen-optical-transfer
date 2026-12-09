@@ -144,7 +144,7 @@ requires camera permission.
 The latest macOS package includes the Decimen CLI, the web app build, and the
 Finder action **Send with Decimen**:
 
-**[Download Decimen 0.2.1 for macOS](https://github.com/tongatron/decimen-optical-transfer/releases/download/v0.2.1/Decimen-0.2.1.dmg)**
+**[Download Decimen 1.0.0 for macOS](https://github.com/tongatron/decimen-optical-transfer/releases/download/v1.0.0/Decimen-1.0.0.dmg)**
 
 Open the DMG, double-click **Install Decimen.app**, and follow the macOS
 prompts. After installation, select a file in Finder and choose **Send with
@@ -336,7 +336,7 @@ The installer keeps its resources inside **Install Decimen.app**, uses an
 ad-hoc signature, and requires Node.js 18 or newer on the destination Mac.
 The installer has no Apple notarization.
 
-For GitHub Releases, push a version tag such as `v0.2.1`. The macOS workflow
+For GitHub Releases, push a version tag such as `v1.0.0`. The macOS workflow
 builds the DMG on a macOS runner and attaches it to the release automatically.
 
 Alternatively, after `npm link`, install only the included Finder integration

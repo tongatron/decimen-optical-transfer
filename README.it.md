@@ -41,7 +41,7 @@ richiesto solo nella modalità Receiver.
 
 ## Installazione su macOS
 
-Il [DMG di Decimen 0.2.1](https://github.com/tongatron/decimen-optical-transfer/releases/download/v0.2.1/Decimen-0.2.1.dmg)
+Il [DMG di Decimen 1.0.0](https://github.com/tongatron/decimen-optical-transfer/releases/download/v1.0.0/Decimen-1.0.0.dmg)
 include la CLI e l’azione **Send with Decimen** per Finder. Richiede Node.js 18 o
 superiore. Se Gatekeeper blocca l’app con firma ad hoc, segui la
 [procedura di installazione dal repository](docs/finder-macos.md#option-2--install-from-the-repository).

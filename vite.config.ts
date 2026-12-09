@@ -56,6 +56,7 @@ function siteFooter(): Plugin {
   const { version, releaseDate } = JSON.parse(
     readFileSync(resolve(__dirname, "package.json"), "utf8"),
   ) as { version: string; releaseDate: string };
+  const displayVersion = version.replace(/^(\d+\.\d+)\.0$/, "$1");
   const displayDate = new Intl.DateTimeFormat("en-US", {
     timeZone: "UTC",
     month: "2-digit",
@@ -64,7 +65,7 @@ function siteFooter(): Plugin {
   }).format(new Date(releaseDate));
   const footer = readFileSync(resolve(__dirname, "shared/footer.html"), "utf8")
     .trimEnd()
-    .replace("{{version}}", version)
+    .replace("{{version}}", displayVersion)
     .replace("{{releaseDate}}", releaseDate)
     .replace("{{displayDate}}", displayDate);
 

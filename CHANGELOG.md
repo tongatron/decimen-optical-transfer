@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0 (2026-12-09)
+
+- Moved Sender and Receiver alongside a shorter headline on desktop and directly below it on mobile.
+- Added a replayable home-page demo that shows animated QR frames, camera scanning, and a green confirmation when the file is received. Reduced-motion mode shows the completed transfer.
+- Renamed the installation section to “Install Web App” and removed its outline.
+
 ## 0.2.1 (2026-12-09)
 
 - Added a shared footer with the GitHub repository, MIT license, tongatron.org, and release version and date.

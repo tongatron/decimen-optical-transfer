@@ -1,7 +1,7 @@
 {
   "name": "decimen-optical-transfer",
   "private": true,
-  "version": "0.2.1",
+  "version": "1.0.0",
   "releaseDate": "2026-12-09",
   "license": "MIT",
   "description": "Proof of concept: file transfer between two devices using fountain-coded animated QR codes — screen to camera, no network.",
