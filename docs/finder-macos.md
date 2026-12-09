@@ -13,11 +13,11 @@ privileges or an Apple Developer account.
 The macOS package bundles the Decimen CLI, the web app build, and the Finder
 action:
 
-**[Download Decimen 0.2.0 for macOS](https://github.com/tongatron/decimen-optical-transfer/releases/download/v0.2.0/Decimen-0.2.0.dmg)**
+<strong><a href="https://github.com/tongatron/decimen-optical-transfer/releases/download/v0.2.1/Decimen-0.2.1.dmg" data-umami-event="macos_dmg_clicked">Download Decimen 0.2.1 for macOS</a></strong>
 
 Open the DMG, double-click **Install Decimen.app**, and follow the macOS
-prompts. The package is currently unsigned and not notarized, so Gatekeeper
-will ask for confirmation on first launch.
+prompts. The installer uses an ad-hoc signature and has no Apple notarization.
+If macOS blocks the installer, use the repository installation below.
 
 ## Option 2 — install from the repository
 
@@ -76,7 +76,7 @@ To produce a DMG containing the prebuilt app, CLI, and Finder workflow:
 ```
 
 The result is written to `release/Decimen-<version>.dmg`. Pushing a version tag
-such as `v0.2.0` makes the macOS GitHub Actions workflow build the DMG on a
+such as `v0.2.1` makes the macOS GitHub Actions workflow build the DMG on a
 macOS runner and attach it to the release automatically.
 
 ## Remove the integration

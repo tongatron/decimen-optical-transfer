@@ -1,3 +1,5 @@
+import { track } from "./analytics";
+
 interface BeforeInstallPromptEvent extends Event {
   prompt(): Promise<void>;
   userChoice: Promise<{ outcome: "accepted" | "dismissed"; platform: string }>;
@@ -38,6 +40,7 @@ installButton?.addEventListener("click", async () => {
 });
 
 window.addEventListener("appinstalled", () => {
+  track("web_app_installed");
   deferredPrompt = null;
   if (installPanel) installPanel.hidden = true;
 });

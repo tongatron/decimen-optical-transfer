@@ -79,12 +79,15 @@ Both Sender and Receiver expose an optional **Settings** panel.
 - Optical performance depends on screen brightness, camera focus, distance,
   reflections, motion, and device refresh and capture rates.
 - Umami analytics on the published site, hosted on a self-run instance, measure
-  site usage. They never receive the transferred file or its contents.
+  page views and actions such as starting a sender or camera, verifying a
+  transfer, clicking save, and clicking the macOS download link. Events contain
+  action names only. File contents, filenames, and camera frames stay on the
+  device.
 
 ## Status
 
 Maintained prototype. The web app is usable today, the payload limit is 2 MB,
-and the macOS package is unsigned and not notarized.
+and the macOS installer uses an ad-hoc signature without Apple notarization.
 
 ## Self-hosting
 

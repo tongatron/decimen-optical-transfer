@@ -22,12 +22,17 @@
           <key>CheckedForUserDefaultShell</key>
           <true/>
           <key>COMMAND_STRING</key>
-          <string>if (( $# != 1 )); then
+          <string>if (( $# == 0 )); then
+  IFS= read -r selected_path || true
+  [[ -n "$selected_path" ]] &amp;&amp; set -- "$selected_path"
+fi
+
+if (( $# != 1 || -z "$1" )); then
   /usr/bin/osascript -e 'display dialog "Select exactly one file to send with Decimen." buttons {"OK"} default button "OK" with icon caution'
   exit 1
 fi
 
-decimen_bin=$(/bin/zsh -lic 'command -v decimen || test -x "$HOME/.local/bin/decimen" && print "$HOME/.local/bin/decimen"' 2&gt;/dev/null)
+decimen_bin=$(/bin/zsh -lic 'command -v decimen || { test -x "$HOME/.local/bin/decimen" &amp;&amp; print "$HOME/.local/bin/decimen"; }' 2&gt;/dev/null)
 if [[ -z "$decimen_bin" ]]; then
   /usr/bin/osascript -e 'display dialog "The decimen command is not installed. Run the Decimen macOS installer first." buttons {"OK"} default button "OK" with icon caution'
   exit 1
@@ -41,6 +46,7 @@ terminal_command="$(printf '%q' "$decimen_bin") send $(printf '%q' "$1")"
   -e 'do script (item 1 of argv)' \
   -e 'end tell' \
   -e 'end run' \
+  -- \
   "$terminal_command"</string>
           <key>inputMethod</key>
           <integer>1</integer>

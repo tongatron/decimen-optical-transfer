@@ -1,3 +1,4 @@
+import { track } from "../shared/analytics";
 // Receiver: camera → WASM QR decode in workers → fountain decoder → file.
 //
 // Field lessons baked in:
@@ -31,6 +32,7 @@ let sessionId = 0;
 let startTs = 0;
 let captureGen = 0;
 let done = false;
+let statsTimer: number | undefined;
 
 const workers: Worker[] = [];
 const busy: boolean[] = [];
@@ -41,11 +43,12 @@ startBtn.onclick = () => void start();
 
 async function start() {
   if (!navigator.mediaDevices?.getUserMedia) {
+    track("receiver_camera_failed");
     // On insecure origins the API doesn't exist AT ALL — this is the plain-
     // http-over-LAN case. localhost is exempt; other hosts need https.
     stats.textContent =
       "✗ camera needs a secure context — this page must be served over " +
-      "https to use the camera from another device (npm run dev:https).";
+      "https to use the camera from another device (npm run dev).";
     return;
   }
   const captureWidth = Number((document.getElementById("cfg-width") as HTMLSelectElement).value);
@@ -74,8 +77,14 @@ async function start() {
     }
   } catch (err) {
     stats.textContent = `✗ camera: ${err instanceof Error ? err.message : String(err)}`;
+    settings.style.display = "";
+    startBtn.style.display = "";
+    preview.style.display = "";
+    metricsEl.style.display = "";
+    track("receiver_camera_failed");
     return;
   }
+  track("receiver_camera_started");
   video.srcObject = stream;
   await video.play().catch(() => undefined);
   stats.textContent = `camera ${stream.getVideoTracks()[0]?.getSettings().width}×${stream.getVideoTracks()[0]?.getSettings().height}@${stream.getVideoTracks()[0]?.getSettings().frameRate} — searching for a stream…`;
@@ -95,7 +104,7 @@ async function start() {
 
   captureGen++;
   scheduleFrame(captureGen);
-  setInterval(updateStats, 500);
+  statsTimer = window.setInterval(updateStats, 500);
   try {
     await (navigator as Navigator & { wakeLock?: { request(t: "screen"): Promise<unknown> } })
       .wakeLock?.request("screen");
@@ -168,6 +177,9 @@ function finish(payload: Uint8Array, hashOk: boolean, seconds: number, totalLen:
   done = true;
   captureGen++;
   stream?.getTracks().forEach((t) => t.stop());
+  workers.forEach((worker) => worker.terminate());
+  window.clearInterval(statsTimer);
+  track(hashOk ? "receiver_transfer_verified" : "receiver_integrity_failed");
   preview.style.display = "none";
   bar.style.width = "100%";
   const transferred = unpackFile(payload) ?? {
@@ -214,6 +226,7 @@ function finish(payload: Uint8Array, hashOk: boolean, seconds: number, totalLen:
     download.textContent = `Download ${transferred.name}`;
     saveControl = download;
   }
+  saveControl.addEventListener("click", () => track("receiver_save_clicked"));
   result.replaceChildren(heading, metadata, saveControl);
   if (transferred.type.startsWith("image/")) {
     const img = document.createElement("img");

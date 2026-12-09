@@ -15,18 +15,24 @@ if [[ "$(uname -s)" != "Darwin" ]]; then
   exit 1
 fi
 
-print "Building Decimen app and CLI..."
-(cd "$project_dir" && npm run build && npm run build:cli)
+plutil -lint "$script_dir/Send with Decimen.workflow/Contents/Info.plist" \
+  "$script_dir/Send with Decimen.workflow/Contents/Resources/document.wflow"
 
-mkdir -p "$stage/Decimen Installer"
-cp -R "$project_dir/dist" "$stage/Decimen Installer/dist"
-cp -R "$project_dir/dist-cli" "$stage/Decimen Installer/dist-cli"
-cp -R "$project_dir/macos/Send with Decimen.workflow" \
-  "$stage/Decimen Installer/Send with Decimen.workflow"
-cp "$project_dir/macos/install-bundle.sh" "$stage/Decimen Installer/install-bundle.sh"
-chmod 755 "$stage/Decimen Installer/install-bundle.sh"
-osacompile -o "$stage/Decimen Installer/Install Decimen.app" \
-  "$project_dir/macos/Install Decimen.applescript" >/dev/null
+print "Building Decimen app and CLI..."
+(cd "$project_dir" && UMAMI_WEBSITE_ID= npm run build && npm run build:cli)
+
+app="$stage/Decimen Installer/Install Decimen.app"
+payload="$app/Contents/Resources/DecimenPayload"
+mkdir -p "${app:h}"
+osacompile -o "$app" "$project_dir/macos/Install Decimen.applescript" >/dev/null
+mkdir -p "$payload"
+cp -R "$project_dir/dist" "$payload/dist"
+cp -R "$project_dir/dist-cli" "$payload/dist-cli"
+cp -R "$project_dir/macos/Send with Decimen.workflow" "$payload/Send with Decimen.workflow"
+cp "$project_dir/macos/install-bundle.sh" "$payload/install-bundle.sh"
+chmod 755 "$payload/install-bundle.sh"
+codesign --force --sign - "$app"
+codesign --verify --strict "$app"
 
 mkdir -p "$output_dir"
 rm -f "$output"

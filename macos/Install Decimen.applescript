@@ -1,8 +1,6 @@
 on run
-  set appPath to POSIX path of (path to me)
-  set bundleDir to do shell script "/usr/bin/dirname " & quoted form of appPath
-  set installer to bundleDir & "/install-bundle.sh"
   try
+    set installer to POSIX path of (path to resource "install-bundle.sh" in directory "DecimenPayload")
     do shell script "/bin/zsh " & quoted form of installer
     display dialog "Decimen è stato installato. Puoi usare Send with Decimen dal Finder." buttons {"OK"} default button "OK"
   on error errorMessage number errorNumber

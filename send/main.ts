@@ -1,3 +1,4 @@
+import { track } from "../shared/analytics";
 // Sender: turn a file into an endless fountain-coded QR stream.
 //
 // Tuning notes from the experiments this PoC is distilled from:
@@ -50,7 +51,7 @@ let previewUrl: string | null = null;
 async function main() {
   fileInput.addEventListener("change", () => void selectFile(fileInput.files?.[0]));
   document.addEventListener("paste", (event) => void pasteImage(event));
-  startBtn.addEventListener("click", () => void startStream());
+  startBtn.addEventListener("click", () => void startStream(true));
   pauseBtn.addEventListener("click", toggleStreamPause);
   for (const el of [cfgFps, cfgBytes, cfgEcc, cfgSize]) {
     el.addEventListener("change", () => {
@@ -247,7 +248,7 @@ function formatBytes(bytes: number): string {
   return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 }
 
-async function startStream() {
+async function startStream(countStart = false) {
   if (!selectedPayload || !selectedFile) return;
   const gen = ++generation;
   const payload = selectedPayload;
@@ -273,7 +274,11 @@ async function startStream() {
   let modules = 0;
   let scale = 1;
   const staging = document.createElement("canvas");
+  const stagingCtx = staging.getContext("2d")!;
+  const ctx = canvas.getContext("2d")!;
   const queue: ImageData[] = [];
+  let drewFirstFrame = false;
+  let frameFailed = false;
 
   const sizeCanvas = () => {
     const dpr = window.devicePixelRatio || 1;
@@ -320,26 +325,22 @@ async function startStream() {
   };
 
   const pump = () => {
-    if (gen !== generation) return; // superseded by a settings change
-    if (streamPaused) {
-      setTimeout(pump, 100);
-      return;
-    }
+    if (gen !== generation || streamPaused) return;
     try {
       while (queue.length < LOOKAHEAD) queue.push(makeFrame());
     } catch (err) {
       // e.g. frame bytes over capacity for the chosen ECC level
+      frameFailed = true;
       specs.textContent = `✗ ${err instanceof Error ? err.message : String(err)}`;
       return;
     }
-    setTimeout(pump, 0);
   };
   pump();
 
   const interval = 1000 / txFps;
   let nextAt = performance.now();
   const tick = (now: number) => {
-    if (gen !== generation) return;
+    if (gen !== generation || frameFailed) return;
     requestAnimationFrame(tick);
     if (streamPaused) {
       nextAt = now + interval;
@@ -347,14 +348,18 @@ async function startStream() {
     }
     if (now < nextAt) return;
     const img = queue.shift();
+    setTimeout(pump, 0);
     if (!img) {
       nextAt = now + interval;
       return;
     }
-    staging.getContext("2d")!.putImageData(img, 0, 0);
-    const ctx = canvas.getContext("2d")!;
+    stagingCtx.putImageData(img, 0, 0);
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(staging, 0, 0, canvas.width, canvas.height);
+    if (!drewFirstFrame) {
+      drewFirstFrame = true;
+      if (countStart) track("sender_stream_started");
+    }
     nextAt += interval;
     if (now - nextAt > 3 * interval) nextAt = now + interval; // fell behind — don't burst
   };

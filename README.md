@@ -11,10 +11,9 @@ payload travels as light.
 [![Node.js 18+](https://img.shields.io/badge/node.js-18%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 
 **[Open the live app](https://optical-transfer.tongatron.org/)** ·
-**[Leggi in italiano](README.it.md)**
+**[Leggi in italiano](README.it.md)** · **[Changelog](CHANGELOG.md)**
 
-> **Status:** maintained prototype. The web app is usable today; the current
-> payload limit is 2 MB and the macOS package is unsigned and not notarized.
+> **Status:** maintained prototype with a 2 MB transfer limit.
 
 > This repository is a maintained fork of
 > [bashalarmistalt/decimen-optical-transfer](https://github.com/bashalarmistalt/decimen-optical-transfer).
@@ -27,6 +26,7 @@ payload travels as light.
 
 ## Contents
 
+- [At a glance](#at-a-glance)
 - [Highlights](#highlights)
 - [Changes from the original project](#changes-from-the-original-project)
 - [Use the hosted app](#use-the-hosted-app)
@@ -69,7 +69,7 @@ payload travels as light.
 - Accepts files from the system picker or screenshots pasted from the clipboard.
 - Optionally sends files from the CLI through a local, browser-rendered QR stream.
 - Uses fountain coding, so missed or out-of-order frames do not require a restart.
-- Verifies the reconstructed payload before offering it for download.
+- Checks the integrity of the reconstructed payload and reports the result.
 - Works on Safari/iOS through `zxing-wasm`; it does not depend on
   `BarcodeDetector`.
 - Installs as a PWA with an offline app shell and Send/Receive shortcuts.
@@ -99,15 +99,15 @@ For the exact code-level delta, compare this repository with
 
 1. Open [optical-transfer.tongatron.org](https://optical-transfer.tongatron.org/)
    on both devices.
-2. Choose **Sender** on the device displaying the QR stream (a laptop or tablet
-   works best).
+2. Select **Open Sender** on the device displaying the QR stream. A laptop or
+   tablet works well.
 3. Select a file, or paste an image with <kbd>Ctrl</kbd>/<kbd>⌘</kbd> +
    <kbd>V</kbd>, then choose **Start transmission**.
-4. Choose **Receiver** on the camera device, allow camera access, and point it
-   at the animated QR code.
-5. When verification completes, download the reconstructed file. On compatible
-   mobile browsers, use the native share sheet and choose **Save to Files** to
-   preserve the transferred bytes exactly.
+4. On the other device, select **Open Receiver**, then **Start camera**. Allow
+   camera access and point it at the animated QR code.
+5. Wait for the receiver to confirm integrity, then download the file. On
+   compatible mobile browsers, choose **Share / save** and use the system share
+   sheet to save it.
 
 For best throughput, maximize the QR code, increase the sender's screen
 brightness, and keep the receiving device steady.
@@ -136,19 +136,20 @@ from `127.0.0.1`; it is not uploaded to the configured Receiver app host.
 - **Any supported browser:** installation is optional; the web app works
   directly from its URL.
 
-The installed PWA still needs camera permission on the receiving device.
+Once the PWA has cached the app, both devices can open it offline. The receiver
+requires camera permission.
 
 ## Download the macOS installer
 
 The latest macOS package includes the Decimen CLI, the web app build, and the
 Finder action **Send with Decimen**:
 
-**[Download Decimen 0.2.0 for macOS](https://github.com/tongatron/decimen-optical-transfer/releases/download/v0.2.0/Decimen-0.2.0.dmg)**
+**[Download Decimen 0.2.1 for macOS](https://github.com/tongatron/decimen-optical-transfer/releases/download/v0.2.1/Decimen-0.2.1.dmg)**
 
 Open the DMG, double-click **Install Decimen.app**, and follow the macOS
 prompts. After installation, select a file in Finder and choose **Send with
-Decimen** from the action menu. Node.js 18 or newer is required on the Mac;
-the package is currently unsigned and not notarized.
+Decimen** from the action menu. The installer requires Node.js 18 or newer and
+uses an ad-hoc signature. If Gatekeeper blocks it, use the [repository installation](#install-the-finder-action-on-macos).
 
 ## Local development and self-hosting
 
@@ -188,8 +189,9 @@ npm run preview
 ```
 
 The deployable static site is generated in `dist/`. Host that directory at the
-root of an HTTPS origin. A reusable Nginx example is available at
-[`deploy/nginx-optical-transfer.conf`](deploy/nginx-optical-transfer.conf).
+root of an HTTPS origin. The repository includes an [Nginx configuration](deploy/nginx-optical-transfer.conf)
+and a [GitHub Pages workflow](.github/workflows/pages.yml) that builds and
+deploys on pushes to `main`.
 
 ## CLI and desktop file-manager integrations
 
@@ -320,8 +322,7 @@ Install the CLI and Finder integration together with:
 The installer builds the web app and bundled CLI, installs both under
 `~/.local/share/decimen`, and adds the action under `~/Library/Services`. It
 does not require administrator privileges or an Apple Developer account.
-Node.js 18+ and npm are required for this prototype; a future signed `.dmg` can
-bundle the runtime as well.
+The repository installer requires Node.js 18 or newer and npm.
 
 To build a distributable macOS disk image containing the prebuilt app, CLI, and
 Finder workflow:
@@ -330,12 +331,12 @@ Finder workflow:
 ./macos/build-dmg.sh
 ```
 
-The result is written to `release/Decimen-<version>.dmg`. The user opens the
-image and double-clicks **Install Decimen.app**. This prototype still requires
-Node.js 18+ on the destination Mac; the disk image is not yet signed or
-notarized.
+The build validates the Finder workflow and writes `release/Decimen-<version>.dmg`.
+The installer keeps its resources inside **Install Decimen.app**, uses an
+ad-hoc signature, and requires Node.js 18 or newer on the destination Mac.
+The installer has no Apple notarization.
 
-For GitHub Releases, push a version tag such as `v0.2.0`. The macOS workflow
+For GitHub Releases, push a version tag such as `v0.2.1`. The macOS workflow
 builds the DMG on a macOS runner and attaches it to the release automatically.
 
 Alternatively, after `npm link`, install only the included Finder integration
@@ -538,10 +539,11 @@ Both Sender and Receiver expose an optional **Settings** panel.
 - The current payload limit is 2 MB.
 - Optical performance depends on screen brightness, camera focus, distance,
   reflections, motion, and device refresh/capture rates.
-- Umami analytics on the built site measure site usage from a self-hosted
-  instance; they do not receive the transferred file or its contents. The dev
-  server sends nothing, and `UMAMI_WEBSITE_ID`/`UMAMI_SCRIPT_URL` redirect them
-  to another instance or turn them off (see [`.env.example`](.env.example)).
+- The published site uses a self-hosted Umami instance for page views and
+  actions such as starting the sender or camera, verifying a transfer, clicking
+  save, and clicking the macOS download link. Events exclude filenames, file
+  contents, and camera frames. The development server disables analytics, and
+  builds can configure or disable the tracker through [`.env.example`](.env.example).
 
 ## Development scripts and diagnostics
 

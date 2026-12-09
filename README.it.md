@@ -9,12 +9,9 @@ inoltro: il contenuto viaggia sotto forma di luce.
 [![Licenza MIT](https://img.shields.io/badge/licenza-MIT-blue.svg)](LICENSE)
 
 **[Apri l’app online](https://optical-transfer.tongatron.org/)** ·
-**[English README](README.md)**
+**[English README](README.md)** · **[Novità per versione](CHANGELOG.md)**
 
-> **Stato:** prototipo mantenuto. Il limite attuale è 2 MB per file; il pacchetto
-> macOS non è firmato né notarizzato.
-
-> **Data e ora del commit:** `2026-08-03T01:47:00+02:00` (Europe/Rome)
+> **Stato:** prototipo mantenuto, con un limite di 2 MB per file.
 
 ## In breve
 
@@ -31,16 +28,23 @@ inoltro: il contenuto viaggia sotto forma di luce.
 
 1. Apri [optical-transfer.tongatron.org](https://optical-transfer.tongatron.org/)
    su entrambi i dispositivi.
-2. Scegli **Sender** sul dispositivo che mostrerà il QR animato.
+2. Scegli **Open Sender** sul dispositivo che mostrerà il QR animato.
 3. Seleziona un file, oppure incolla un’immagine con <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+
-   <kbd>V</kbd>, quindi avvia la trasmissione.
-4. Sull’altro dispositivo scegli **Receiver**, autorizza la fotocamera e inquadra
-   il QR.
+   <kbd>V</kbd>, quindi premi **Start transmission**.
+4. Sull’altro dispositivo scegli **Open Receiver**, premi **Start camera**,
+   autorizza la fotocamera e inquadra il QR.
 5. Attendi la verifica e salva il file ricostruito.
 
 Per velocizzare il trasferimento, aumenta la luminosità dello schermo,
 ingrandisci il QR e tieni ferma la fotocamera. L’accesso alla fotocamera è
 richiesto solo nella modalità Receiver.
+
+## Installazione su macOS
+
+Il [DMG di Decimen 0.2.1](https://github.com/tongatron/decimen-optical-transfer/releases/download/v0.2.1/Decimen-0.2.1.dmg)
+include la CLI e l’azione **Send with Decimen** per Finder. Richiede Node.js 18 o
+superiore. Se Gatekeeper blocca l’app con firma ad hoc, segui la
+[procedura di installazione dal repository](docs/finder-macos.md#option-2--install-from-the-repository).
 
 ## Sviluppo locale
 
@@ -100,7 +104,6 @@ riordinamento, corruzione e sessioni estranee. I test Playwright verificano i
 vettori nel browser Chromium/WebKit e la pagina diagnostica.
 
 ```bash
-npm test
 npm run check
 npx playwright install chromium webkit   # solo la prima volta
 npm run test:browsers
@@ -112,9 +115,10 @@ npm run test:browsers
   dall’app.
 - Il trasferimento richiede una fotocamera funzionante e dipende da luminosità,
   messa a fuoco, distanza, riflessi e frequenza di acquisizione.
-- Gli analytics Umami del sito pubblicato, ospitati su un'istanza propria,
-  ricevono solo metriche di utilizzo, mai file, nomi, hash o identificativi di
-  sessione. Il server di sviluppo non invia nulla.
+- Umami registra pagine viste e azioni come l’avvio della fotocamera, la verifica
+  di un trasferimento e il clic sul download Mac. Gli eventi escludono nomi e
+  contenuti dei file e immagini della fotocamera. Il server di sviluppo lascia
+  disattivata la raccolta.
 
 ## Licenza
 

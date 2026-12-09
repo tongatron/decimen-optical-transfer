@@ -52,6 +52,31 @@ function markdownPages(): Plugin {
   };
 }
 
+function siteFooter(): Plugin {
+  const { version, releaseDate } = JSON.parse(
+    readFileSync(resolve(__dirname, "package.json"), "utf8"),
+  ) as { version: string; releaseDate: string };
+  const displayDate = new Intl.DateTimeFormat("en-US", {
+    timeZone: "UTC",
+    month: "2-digit",
+    day: "2-digit",
+    year: "2-digit",
+  }).format(new Date(releaseDate));
+  const footer = readFileSync(resolve(__dirname, "shared/footer.html"), "utf8")
+    .trimEnd()
+    .replace("{{version}}", version)
+    .replace("{{releaseDate}}", releaseDate)
+    .replace("{{displayDate}}", displayDate);
+
+  return {
+    name: "decimen-site-footer",
+    transformIndexHtml: {
+      order: "pre",
+      handler: (html) => html.replace("<!--decimen:footer-->", () => footer),
+    },
+  };
+}
+
 // The self-hosted Umami instance this site reports to. The website ID is public
 // by design — it ships inside the HTML — so it lives here instead of in a build
 // secret, and a deployer overrides both values through the UMAMI_* variables.
@@ -74,6 +99,8 @@ function umamiAnalytics(websiteId: string, scriptUrl: string): Plugin {
             defer: true,
             src: scriptUrl,
             "data-website-id": websiteId,
+            "data-exclude-search": "true",
+            "data-exclude-hash": "true",
           },
           injectTo: "head",
         },
@@ -182,6 +209,7 @@ export default defineConfig(({ mode }) => {
     plugins: [
       basicSsl(),
       markdownPages(),
+      siteFooter(),
       // An explicitly empty UMAMI_WEBSITE_ID turns analytics off entirely.
       umamiAnalytics(
         env.UMAMI_WEBSITE_ID ?? UMAMI_WEBSITE_ID,
