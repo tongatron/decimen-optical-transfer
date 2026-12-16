@@ -544,6 +544,9 @@ Both Sender and Receiver expose an optional **Settings** panel.
   save, and clicking the macOS download link. Events exclude filenames, file
   contents, and camera frames. The development server disables analytics, and
   builds can configure or disable the tracker through [`.env.example`](.env.example).
+- From 17 to 25 December 2026 the published home page may show a holiday message, at
+  most once a day. It loads a script from tongatron.org and the button image from Buy Me
+  a Coffee, and keeps the date in a cookie. Self-hosted copies do not load it.
 
 ## Development scripts and diagnostics
 
