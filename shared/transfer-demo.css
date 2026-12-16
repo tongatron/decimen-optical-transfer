@@ -1,27 +1,35 @@
 .transfer-demo {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  grid-area: demo;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 2vh, 24px);
+  padding: var(--pad-block) var(--gutter);
+  border-left: 2px solid var(--border);
+}
+.transfer-demo-copy {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: clamp(18px, 5vw, 72px);
-  padding-block: 24px;
-  border-top: 1px solid var(--border);
+  justify-content: space-between;
+  column-gap: 16px;
 }
 .transfer-demo h2 {
-  margin: 0 0 6px;
-  font-size: 19px;
+  margin: 0;
+  font-size: clamp(15px, 2.4vh, 22px);
   line-height: 1.3;
 }
 .transfer-demo-copy p {
-  max-width: 34ch;
-  margin: 0;
+  order: 3;
+  width: 100%;
+  margin: 4px 0 0;
   color: var(--muted);
-  font-size: 14px;
+  font-size: clamp(12px, 1.8vh, 15px);
 }
 .transfer-demo-replay {
-  margin-top: 6px;
-  padding: 8px 0;
-  min-height: 44px;
+  padding: 6px 0;
+  min-height: 32px;
   border: 0;
   background: none;
   color: var(--text);
@@ -36,19 +44,27 @@
   cursor: default;
   text-decoration: none;
 }
-.transfer-demo-diagram {
+/* The stage is whatever room is left; the diagram is drawn in units (--d) of it. */
+.transfer-demo-stage {
+  flex: 1 1 0;
+  min-height: 84px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) max-content minmax(0, .73fr);
+  place-items: center;
+  container-type: size;
+}
+.transfer-demo-diagram {
+  --d: min(100cqw / 420, 100cqh / 196, 2.2px);
+  display: grid;
+  grid-template-columns: calc(220 * var(--d)) max-content calc(118 * var(--d));
   align-items: end;
-  gap: clamp(7px, 2vw, 24px);
-  padding: 14px 0 2px;
+  gap: calc(24 * var(--d));
 }
 .transfer-demo-device {
   min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: calc(8 * var(--d));
 }
 .transfer-demo-monitor,
 .transfer-demo-phone {
@@ -59,25 +75,25 @@
 }
 .transfer-demo-monitor {
   position: relative;
-  width: min(100%, 220px);
-  min-height: 108px;
-  margin-bottom: 12px;
-  border-radius: 6px;
+  width: 100%;
+  height: calc(124 * var(--d));
+  margin-bottom: calc(12 * var(--d));
+  border-radius: calc(6 * var(--d));
 }
 .transfer-demo-monitor::after {
   position: absolute;
-  inset: auto 25% -10px;
-  height: 6px;
+  inset: auto 25% calc(-10 * var(--d));
+  height: calc(6 * var(--d));
   border-bottom: 2px solid var(--text);
   content: "";
 }
 .transfer-demo-phone {
   position: relative;
-  width: min(100%, 118px);
-  height: 148px;
+  width: 100%;
+  height: calc(148 * var(--d));
   grid-template-rows: 1fr auto;
-  padding: 14px 6px 10px;
-  border-radius: 14px;
+  padding: calc(14 * var(--d)) calc(6 * var(--d)) calc(10 * var(--d));
+  border-radius: calc(14 * var(--d));
 }
 .transfer-demo-phone::before {
   position: absolute;
@@ -90,7 +106,7 @@
   content: "";
 }
 .transfer-demo-qr {
-  width: min(76px, 100%);
+  width: min(calc(82 * var(--d)), 100%);
   aspect-ratio: 1;
   background: white url("./transfer-demo-frames.png") no-repeat;
   /* The sprite contains 12 QR frames for a sample text file. */
@@ -99,7 +115,7 @@
 }
 .transfer-demo-camera {
   position: relative;
-  width: min(76px, 100%);
+  width: min(calc(82 * var(--d)), 100%);
   border: 1px solid var(--muted);
   border-radius: 3px;
   overflow: hidden;
@@ -115,25 +131,25 @@
 .transfer-demo-check {
   display: none;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: calc(48 * var(--d));
+  height: calc(48 * var(--d));
   border: 1px solid currentColor;
   border-radius: 50%;
   background: color-mix(in srgb, var(--ok) 9%, var(--panel));
   color: var(--ok);
-  font-size: 24px;
+  font-size: calc(24 * var(--d));
   font-weight: 700;
 }
 .transfer-demo-status,
 .transfer-demo-label {
-  font: 700 11px/1.25 var(--font-mono);
+  font: 700 max(9px, calc(11 * var(--d))) / 1.25 var(--font-mono);
   text-align: center;
 }
 .transfer-demo-label { color: var(--muted); }
 .transfer-demo-arrow {
   align-self: center;
   color: var(--accent);
-  font-size: 23px;
+  font-size: calc(23 * var(--d));
   line-height: 1;
 }
 .transfer-demo[data-phase="ready"] .transfer-demo-phone {
@@ -161,13 +177,6 @@
 }
 @keyframes transfer-demo-frames {
   to { background-position: right center; }
-}
-@media (max-width: 720px) {
-  .transfer-demo {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 4px;
-    padding-block: 16px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .transfer-demo[data-phase] .transfer-demo-phone,

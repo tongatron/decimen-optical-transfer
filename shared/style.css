@@ -157,133 +157,6 @@ a {
   outline: 2px solid var(--text);
   outline-offset: 3px;
 }
-.home {
-  width: min(1120px, 100%);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
-  column-gap: clamp(24px, 5vw, 72px);
-}
-.home-hero {
-  align-self: center;
-  padding: clamp(24px, 4vw, 52px) 0 clamp(22px, 3.5vw, 44px);
-}
-.home-eyebrow {
-  margin: 0 0 10px;
-  color: var(--muted);
-  font: 700 12px/1.4 var(--font-mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.home .home-hero h1 {
-  width: auto;
-  padding: 0;
-  border: 0;
-  font: 500 clamp(2rem, 4vw, 3.6rem)/.99 var(--font-display);
-  letter-spacing: -0.055em;
-  text-transform: none;
-  text-wrap: balance;
-}
-.home-lead,
-.home-note {
-  margin: 0;
-  color: var(--muted);
-  text-align: left;
-}
-.home-lead {
-  max-width: 650px;
-  margin-top: 16px;
-  font-size: clamp(.94rem, 1.55vw, 1.125rem);
-  line-height: 1.45;
-  text-wrap: pretty;
-}
-.home-actions {
-  width: 100%;
-  padding-block: 24px;
-}
-.home-function {
-  padding: 10px 0;
-}
-.home-button {
-  min-height: 44px;
-  margin: 0 0 5px;
-  padding: 0 15px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  color: var(--accent-ink);
-  background: var(--accent);
-  border: 1px solid var(--accent);
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-decoration: none;
-  text-transform: uppercase;
-  transition: background 0.15s ease, transform 0.15s ease;
-}
-.home-button:hover {
-  background: var(--accent-hover);
-}
-.home-button:active {
-  transform: translateY(1px);
-}
-.home-button:focus-visible {
-  outline: 2px solid var(--text);
-  outline-offset: 3px;
-}
-.home-button-secondary {
-  color: var(--accent-ink);
-  background: var(--accent);
-  border-color: var(--accent);
-}
-.home-button-secondary:hover {
-  color: var(--accent-ink);
-}
-.home-function p {
-  max-width: 440px;
-  margin: 0;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.55;
-  text-align: left;
-}
-.home-assurances {
-  width: 100%;
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-.home-assurance {
-  min-width: 0;
-  padding: 36px 28px 40px 0;
-  display: block;
-  background: transparent;
-  border: 0;
-}
-.home-assurance + .home-assurance {
-  padding-left: 28px;
-}
-.home-assurance-mark {
-  color: var(--faint);
-  font: 600 16px/1 var(--font-mono);
-}
-.home-assurance h2 {
-  margin: 20px 0 8px;
-  color: var(--text);
-  font-size: 15px;
-  line-height: 1.3;
-}
-.home-assurance p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.5;
-}
-.home-note {
-  padding-top: 2px;
-  color: var(--faint);
-}
 .doc {
   width: min(1120px, 100%);
   padding: 56px 0 64px;
@@ -561,25 +434,12 @@ button:disabled {
   font-size: 14px;
 }
 
-:root.standalone .home {
-  display: block;
-}
-
-:root.standalone .home-hero {
-  display: none;
-}
-
 :root.standalone .home-header {
   min-height: 56px;
 }
 
 :root.standalone .home-project-link {
   display: none;
-}
-
-:root.standalone .home-assurance {
-  padding-top: 18px;
-  padding-bottom: 20px;
 }
 
 :root.standalone .site-footer {
@@ -609,14 +469,6 @@ button:disabled {
 }
 
 @media (display-mode: standalone) {
-  .home {
-    display: block;
-  }
-
-  .home-hero {
-    display: none;
-  }
-
   .home-header {
     min-height: 56px;
   }
@@ -625,28 +477,9 @@ button:disabled {
     display: none;
   }
 
-  .home-assurance {
-    padding-top: 18px;
-    padding-bottom: 20px;
-  }
-
   .site-footer {
     padding-top: 12px;
     padding-bottom: 14px;
-  }
-}
-
-@media (max-width: 720px) {
-  .home {
-    display: block;
-  }
-
-  .home-hero {
-    padding-bottom: 8px;
-  }
-
-  .home-actions {
-    padding: 0 0 10px;
   }
 }
 
@@ -683,55 +516,6 @@ button:disabled {
 
   .doc h2 {
     margin-top: 40px;
-  }
-
-  .home-button {
-    padding-inline: 11px;
-    font-size: 11px;
-  }
-
-  .home-assurance,
-  .home-assurance + .home-assurance {
-    padding: 12px 7px 14px;
-  }
-
-  .home-assurance + .home-assurance {
-    border-top: 0;
-    border-left: 1px solid var(--border);
-  }
-
-.home-assurance-mark {
-    font-size: 12px;
-  }
-
-  .home-assurance h2 {
-    margin: 8px 0 4px;
-    font-size: 10px;
-  }
-
-  .home-assurance p {
-    font-size: 9px;
-    line-height: 1.3;
-  }
-
-  .pwa-install {
-    width: 100%;
-    padding: 8px;
-    gap: 7px;
-  }
-
-  .pwa-install-title {
-    width: auto;
-    font-size: 11px;
-  }
-
-  .pwa-install button {
-    padding: 6px 10px;
-    font-size: 10px;
-  }
-
-  .pwa-install .hint {
-    font-size: 10px;
   }
 
   .site-footer {
@@ -849,32 +633,6 @@ button.download {
   font-weight: 700;
   text-decoration: none;
   overflow-wrap: anywhere;
-}
-.pwa-install {
-  width: min(92vw, 480px);
-  padding: 14px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-}
-.pwa-install[hidden] {
-  display: none;
-}
-.pwa-install-title {
-  width: 100%;
-  color: var(--text);
-  text-align: center;
-  font-weight: 700;
-}
-.pwa-install button {
-  padding: 9px 18px;
-  font-size: 14px;
-}
-.pwa-install [data-install-help] {
-  flex-basis: 100%;
-  margin: 0;
 }
 #result {
   max-width: min(92vw, 640px);

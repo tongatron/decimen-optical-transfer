@@ -1,0 +1,358 @@
+/* Home page only. It is a single screen with no scrolling: header and footer
+   take their own height, the middle fills the rest, and the transfer demo
+   scales into whatever is left. Body min-height (not a fixed height with
+   hidden overflow) keeps content reachable at extreme zoom levels. */
+.landing-page {
+  --gutter: clamp(14px, 4vw, 64px);
+  --pad-block: clamp(10px, 3vh, 40px);
+  align-items: stretch;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 0;
+}
+
+.landing-page .home-header {
+  width: 100%;
+  min-height: clamp(52px, 9vh, 76px);
+  padding-inline: var(--gutter);
+}
+.home-tools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.home {
+  flex: 1 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  grid-template-areas:
+    "intro demo"
+    "assurances assurances";
+}
+.home-intro {
+  grid-area: intro;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(14px, 4vh, 44px);
+  padding: var(--pad-block) var(--gutter);
+}
+.home-eyebrow {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font: 700 12px/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.home .home-hero h1 {
+  width: auto;
+  padding: 0;
+  border: 0;
+  font: 500 clamp(2rem, min(7vw, 12vh), 7.5rem) / 0.95 var(--font-display);
+  letter-spacing: -0.055em;
+  text-transform: none;
+  text-wrap: balance;
+}
+.home-lead {
+  max-width: 36em;
+  margin: clamp(8px, 2vh, 18px) 0 0;
+  color: var(--muted);
+  font-size: clamp(0.875rem, min(1.6vw, 2.5vh), 1.375rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.home-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.6vw, 24px);
+}
+.home-button {
+  min-height: clamp(44px, 7vh, 60px);
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  font-size: clamp(12px, 1.9vh, 15px);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.home-button:hover {
+  background: var(--accent-hover);
+}
+.home-button:active {
+  transform: translateY(1px);
+}
+.home-button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+.home-function p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: clamp(12px, 1.7vh, 14px);
+  line-height: 1.45;
+}
+
+.home-assurances {
+  grid-area: assurances;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--border);
+}
+.home-assurance {
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: clamp(10px, 2.6vh, 28px) var(--gutter);
+}
+.home-assurance + .home-assurance {
+  border-left: 1px solid var(--border);
+}
+.home-assurance-mark {
+  color: var(--faint);
+  font: 600 16px/1 var(--font-mono);
+}
+.home-assurance h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(12px, 2vh, 17px);
+  line-height: 1.3;
+}
+.home-assurance p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: clamp(11px, 1.7vh, 14px);
+  line-height: 1.4;
+}
+
+.pwa-install {
+  position: relative;
+}
+.pwa-install[hidden] {
+  display: none;
+}
+/* The button speaks for itself in the header; the title still names the region. */
+.pwa-install-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.pwa-install button {
+  min-height: 32px;
+  padding: 6px 12px;
+  color: var(--text);
+  background: transparent;
+  border-color: var(--border);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.pwa-install button:hover {
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+/* Floats over the page so that opening it never makes the page taller. */
+.pwa-install [data-install-help] {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 20;
+  width: min(270px, calc(100vw - 96px));
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 2px solid var(--border);
+  text-align: left;
+}
+
+.landing-page .site-footer {
+  width: 100%;
+  align-items: center;
+  margin: 0;
+  padding: clamp(8px, 1.8vh, 18px) var(--gutter);
+  font-size: 11px;
+}
+.landing-page .site-footer-links {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+
+:root.standalone .home-hero {
+  display: none;
+}
+@media (display-mode: standalone) {
+  .home-hero {
+    display: none;
+  }
+}
+
+/* Portrait phones and tablets: one column, the demo takes the free height. */
+@media (max-width: 860px) and (orientation: portrait), (max-width: 520px) {
+  .home {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "intro"
+      "demo"
+      "assurances";
+  }
+  .landing-page .home-header {
+    padding-block: 8px;
+  }
+  .home-intro {
+    gap: clamp(10px, 2.2vh, 28px);
+  }
+  .home .home-hero h1 {
+    font-size: clamp(2rem, min(11vw, 7vh), 4.5rem);
+  }
+  .landing-page .transfer-demo {
+    border-left: 0;
+    border-top: 2px solid var(--border);
+  }
+  .home-assurance {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 10px 8px;
+  }
+  .home-assurance:first-child {
+    padding-left: var(--gutter);
+  }
+  .home-assurance:last-child {
+    padding-right: var(--gutter);
+  }
+}
+
+@media (max-width: 480px) {
+  .landing-page .home-nav {
+    justify-content: space-between;
+    gap: 4px 8px;
+  }
+  .landing-page .home-nav a {
+    font-size: 10.5px;
+    letter-spacing: 0;
+  }
+  .home-tools {
+    gap: 10px;
+  }
+  .home-button {
+    padding-inline: 10px;
+    font-size: 11px;
+  }
+  .home-assurance h2 {
+    font-size: 12px;
+  }
+}
+
+/* Short portrait screens drop the secondary copy, least important first. */
+@media (max-width: 860px) and (orientation: portrait) and (max-height: 760px),
+  (max-width: 520px) and (max-height: 760px),
+  (max-width: 480px) and (max-height: 900px) {
+  .home-assurance p {
+    display: none;
+  }
+  .home-assurance {
+    flex-direction: row;
+    align-items: baseline;
+  }
+}
+@media (max-width: 860px) and (orientation: portrait) and (max-height: 700px),
+  (max-width: 520px) and (max-height: 700px) {
+  .home-function p,
+  .landing-page .transfer-demo-copy p {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) and (orientation: portrait) and (max-height: 600px),
+  (max-width: 520px) and (max-height: 600px) {
+  .home-eyebrow {
+    display: none;
+  }
+}
+
+/* Phones held sideways and very low windows. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .landing-page {
+    --gutter: clamp(14px, 3vw, 48px);
+    --pad-block: 8px;
+  }
+  .landing-page .home-header {
+    min-height: 44px;
+    flex-wrap: wrap;
+    gap: 0 14px;
+    padding-bottom: 0;
+  }
+  .landing-page .home-nav a {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+  .home-tools {
+    gap: 10px;
+  }
+  .home-intro {
+    gap: 10px;
+  }
+  .home .home-hero h1 {
+    font-size: clamp(1.5rem, 9vh, 2.6rem);
+  }
+  .home-lead {
+    margin-top: 6px;
+    font-size: 12px;
+  }
+  .home-eyebrow,
+  .home-function p,
+  .home-assurance p,
+  .landing-page .transfer-demo-copy p {
+    display: none;
+  }
+  .home-button {
+    min-height: 40px;
+    padding-inline: 8px;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .home-assurance {
+    padding-block: 6px;
+  }
+  .landing-page .site-footer {
+    padding-block: 5px;
+  }
+}
+
+/* Wide enough for brand, menu, and controls on a single row. */
+@media (max-height: 500px) and (orientation: landscape) and (min-width: 660px) {
+  .landing-page .home-nav {
+    order: 0;
+    width: auto;
+    gap: 10px;
+    padding: 0;
+  }
+}
+/* Too narrow for the button arrows. */
+@media (max-height: 500px) and (orientation: landscape) and (max-width: 600px) {
+  .home-button {
+    justify-content: center;
+  }
+  .home-button span {
+    display: none;
+  }
+}

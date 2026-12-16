@@ -19,6 +19,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
     <link rel="stylesheet" href="./shared/style.css" />
+    <link rel="stylesheet" href="./shared/home.css" />
     <link rel="stylesheet" href="./shared/transfer-demo.css" />
 
     <!-- Open Graph / Twitter Card -->
@@ -57,7 +58,7 @@
       }
     </script>
   </head>
-  <body class="home-page">
+  <body class="home-page landing-page">
     <header class="home-header">
       <a class="home-brand" href="./" aria-label="Decimen home">
         <span aria-hidden="true">D</span>
@@ -68,55 +69,69 @@
         <a href="./guide/cli/">Use in your CLI</a>
         <a href="./guide/finder-macos/">Use in Finder on macOS</a>
       </nav>
-      <a
-        class="home-project-link"
-        href="https://github.com/tongatron/decimen-optical-transfer/"
-        target="_blank"
-        rel="noopener noreferrer"
-        >GitHub</a
-      >
+      <div class="home-tools">
+        <section class="pwa-install" data-pwa-panel aria-labelledby="install-title" hidden>
+          <div class="pwa-install-title" id="install-title">Install Web App</div>
+          <button data-install-pwa type="button" aria-controls="install-help" aria-expanded="false">Install app</button>
+          <p class="hint" id="install-help" data-install-help hidden>
+            Look for “Install app” or “Add to Home Screen” in your browser’s menu.
+            In Safari on Mac, choose File → Add to Dock.
+          </p>
+        </section>
+        <a
+          class="home-project-link"
+          href="https://github.com/tongatron/decimen-optical-transfer/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >GitHub</a
+        >
+      </div>
     </header>
     <main class="home">
-      <section class="home-hero">
-        <p class="home-eyebrow">Screen-to-camera file transfer</p>
-        <h1>Offline file transfer</h1>
-        <p class="home-lead">Send files from screen to camera with animated QR codes.</p>
-      </section>
-      <nav class="home-actions" aria-label="Transfer mode">
-        <div class="home-function">
-          <a class="home-button" href="./send/">Open Sender <span aria-hidden="true">→</span></a>
-          <p>Choose a file and show the QR stream on this screen.</p>
-        </div>
-        <div class="home-function">
-          <a class="home-button home-button-secondary" href="./receive/"
-            >Open Receiver <span aria-hidden="true">→</span></a
-          >
-          <p>Use this device's camera to scan and reconstruct the original file.</p>
-        </div>
-      </nav>
+      <div class="home-intro">
+        <section class="home-hero">
+          <p class="home-eyebrow">Screen-to-camera file transfer</p>
+          <h1>Offline file transfer</h1>
+          <p class="home-lead">Send files from screen to camera with animated QR codes.</p>
+        </section>
+        <nav class="home-actions" aria-label="Transfer mode">
+          <div class="home-function">
+            <a class="home-button" href="./send/">Open Sender <span aria-hidden="true">→</span></a>
+            <p>Choose a file and show the QR stream on this screen.</p>
+          </div>
+          <div class="home-function">
+            <a class="home-button" href="./receive/"
+              >Open Receiver <span aria-hidden="true">→</span></a
+            >
+            <p>Use this device's camera to scan and reconstruct the original file.</p>
+          </div>
+        </nav>
+      </div>
       <section class="transfer-demo" data-transfer-demo data-phase="received" aria-labelledby="how-it-works">
         <div class="transfer-demo-copy">
           <h2 id="how-it-works">How it works</h2>
           <p>Open a file in Sender. Point Receiver at the animated QR and save the file once it’s verified.</p>
           <button type="button" class="transfer-demo-replay" hidden>↻ Replay demo</button>
         </div>
-        <div class="transfer-demo-diagram">
-          <div class="transfer-demo-device">
-            <div class="transfer-demo-monitor" aria-hidden="true">
-              <div class="transfer-demo-qr"></div>
-            </div>
-            <span class="transfer-demo-label">Sender screen</span>
-          </div>
-          <span class="transfer-demo-arrow" aria-hidden="true">→</span>
-          <div class="transfer-demo-device">
-            <div class="transfer-demo-phone">
-              <div class="transfer-demo-camera" aria-hidden="true">
+        <div class="transfer-demo-stage">
+          <div class="transfer-demo-diagram">
+            <div class="transfer-demo-device">
+              <div class="transfer-demo-monitor" aria-hidden="true">
                 <div class="transfer-demo-qr"></div>
               </div>
-              <span class="transfer-demo-check" aria-hidden="true">✓</span>
-              <span class="transfer-demo-status" role="status">File received</span>
+              <span class="transfer-demo-label">Sender screen</span>
             </div>
-            <span class="transfer-demo-label">Receiver</span>
+            <span class="transfer-demo-arrow" aria-hidden="true">→</span>
+            <div class="transfer-demo-device">
+              <div class="transfer-demo-phone">
+                <div class="transfer-demo-camera" aria-hidden="true">
+                  <div class="transfer-demo-qr"></div>
+                </div>
+                <span class="transfer-demo-check" aria-hidden="true">✓</span>
+                <span class="transfer-demo-status" role="status">File received</span>
+              </div>
+              <span class="transfer-demo-label">Receiver</span>
+            </div>
           </div>
         </div>
       </section>
@@ -144,14 +159,6 @@
         </div>
       </section>
     </main>
-    <section class="pwa-install" data-pwa-panel aria-labelledby="install-title" hidden>
-      <div class="pwa-install-title" id="install-title">Install Web App</div>
-      <button data-install-pwa type="button" aria-controls="install-help" aria-expanded="false">Install app</button>
-      <p class="hint" id="install-help" data-install-help hidden>
-        Look for “Install app” or “Add to Home Screen” in your browser’s menu.
-        In Safari on Mac, choose File → Add to Dock.
-      </p>
-    </section>
     <!--decimen:footer-->
     <script type="module" src="./shared/pwa.ts"></script>
     <script type="module" src="./shared/transfer-demo.ts"></script>
